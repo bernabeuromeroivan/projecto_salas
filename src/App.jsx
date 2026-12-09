@@ -1,5 +1,5 @@
-import Login from "./components/login";
+import UnirseSalaPublica from "./components/unirseSalaPublica";
 
 export default function App() {
-  return <Login />;
+  return <UnirseSalaPublica />;
 }

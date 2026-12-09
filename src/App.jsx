@@ -1,5 +1,5 @@
-import UnirseSalaPublica from "./components/unirseSalaPublica";
+import UnirseListaSalas from "./components/unirseListaSalas";
 
 export default function App() {
-  return <UnirseSalaPublica />;
+  return <UnirseListaSalas />;
 }

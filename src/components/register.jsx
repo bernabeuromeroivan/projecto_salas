@@ -21,7 +21,12 @@ export default function Register({ onRegister }) {
     setNombre("");
     setEmail("");
     setPasswd("");
-    onRegister({ nombre: nuevoUsuario.nombre, email: nuevoUsuario.email });
+
+    if (onRegister) {
+      onRegister({ nombre: nuevoUsuario.nombre, email: nuevoUsuario.email });
+    }
+
+    window.location.hash = "#/login";
   }
 
   return (
@@ -84,7 +89,7 @@ export default function Register({ onRegister }) {
               type="submit"
               className="w-full mt-2 py-3 px-5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-[15px] shadow-sm transition cursor-pointer"
             >
-              Registrarse
+              Register
             </button>
           </form>
         </div>

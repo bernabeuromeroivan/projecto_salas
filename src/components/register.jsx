@@ -29,6 +29,10 @@ export default function Register({ onRegister }) {
     window.location.hash = "#/login";
   }
 
+  function irLogin(){
+    window.location.hash == "#/login";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
@@ -84,6 +88,8 @@ export default function Register({ onRegister }) {
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-bgPrimary focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
               />
             </div>
+
+            <a href="" onClick={irLogin}>Ya estoy registrado</a>
 
             <button
               type="submit"

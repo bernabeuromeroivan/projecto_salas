@@ -89,7 +89,13 @@ export default function Register({ onRegister }) {
               />
             </div>
 
-            <a href="" onClick={irLogin}>Ya estoy registrado</a>
+            <a
+              href="#/login"
+              onClick={irLogin}
+              className="block w-full text-center mt-3 py-3 px-5 rounded-xl border border-slate-300 text-textPrimary hover:bg-bgPrimary font-semibold text-[15px] transition"
+            >
+              Ya estoy registrado
+            </a>
 
             <button
               type="submit"

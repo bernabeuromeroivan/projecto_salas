@@ -1,4 +1,20 @@
 export default function Inicio() {
+  const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+  const nombreArriba = usuarioActivo ? usuarioActivo.nombre : "Invitado";
+
+  function cerrarSesion() {
+    localStorage.removeItem("usuarioActivo");
+    window.location.hash = "#/login";
+  }
+
+  function crearSala(){
+    window.location.hash = "#/crear_sala";
+  }
+
+  function unirseSala(){
+    window.location.hash = "#/unirse_tipo";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full bg-white border-b border-slate-200">
@@ -16,9 +32,12 @@ export default function Inicio() {
 
           <div className="flex items-center gap-3">
             <span className="text-sm font-medium text-textSecondary">
-              Usuario: <strong className="text-textPrimary">Xavi</strong>
+              Usuario: <strong className="text-textPrimary">{nombreArriba}</strong>
             </span>
-            <button className="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer">
+            <button
+              onClick={cerrarSesion}
+              className="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer"
+            >
               Cerrar
             </button>
           </div>
@@ -29,7 +48,8 @@ export default function Inicio() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 space-y-4">
             <a
-              href="#"
+              href="#/crear_sala"
+              onClick={crearSala}
               className="block w-full p-7 rounded-2xl bg-accent hover:bg-accentHover text-white shadow-sm transition group"
             >
               <h2 className="font-heading text-2xl font-bold mb-1">Crear una sala</h2>
@@ -39,7 +59,8 @@ export default function Inicio() {
             </a>
 
             <a
-              href="#"
+              href="#/unirse_tipo"
+              onClick={unirseSala}
               className="block w-full p-7 rounded-2xl bg-textPrimary hover:bg-slate-800 text-white shadow-sm transition"
             >
               <h2 className="font-heading text-2xl font-bold mb-1">Unirse a una sala</h2>
@@ -55,7 +76,7 @@ export default function Inicio() {
               </h3>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center justify-between px-3 py-2 rounded-lg bg-bgPrimary">
-                  <span className="font-medium">Xavi</span>
+                  <span className="font-medium">{nombreArriba}</span>
                   <span className="text-xs text-success font-medium">En línea</span>
                 </li>
               </ul>

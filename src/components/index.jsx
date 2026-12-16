@@ -2,6 +2,11 @@ export default function Inicio() {
   const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
   const nombreArriba = usuarioActivo ? usuarioActivo.nombre : "Invitado";
 
+  function cerrarSesion() {
+    localStorage.removeItem("usuarioActivo");
+    window.location.hash = "#/login";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full bg-white border-b border-slate-200">
@@ -21,7 +26,10 @@ export default function Inicio() {
             <span className="text-sm font-medium text-textSecondary">
               Usuario: <strong className="text-textPrimary">{nombreArriba}</strong>
             </span>
-            <button className="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer">
+            <button
+              onClick={cerrarSesion}
+              className="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer"
+            >
               Cerrar
             </button>
           </div>

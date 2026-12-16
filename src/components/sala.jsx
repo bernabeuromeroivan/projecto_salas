@@ -90,12 +90,6 @@ export default function SalaPagina() {
                         +
                       </button>
                       <button
-                        onClick={() => bloquear(nombre)}
-                        className="w-8 h-8 rounded-lg bg-white border border-slate-200 text-xs cursor-pointer"
-                      >
-                        ⊘
-                      </button>
-                      <button
                         onClick={() => echar(nombre)}
                         className="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer"
                       >
@@ -116,9 +110,6 @@ export default function SalaPagina() {
             <ul className="text-sm text-textSecondary space-y-2">
               <li>
                 <strong className="text-textPrimary">+</strong> : Agregar jugador a tu lista.
-              </li>
-              <li>
-                <strong className="text-textPrimary">⊘</strong> : Bloquear acceso a la sala.
               </li>
               <li>
                 <strong className="text-red-600">Echar</strong> : Expulsar de la partida actual.

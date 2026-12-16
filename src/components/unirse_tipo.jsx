@@ -1,4 +1,9 @@
 export default function UnirseSalaPrivada() {
+
+  function irSalaPublica(){
+    window.location.hash = "#/unirseSalaPublica";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
@@ -25,7 +30,8 @@ export default function UnirseSalaPrivada() {
 
           <div className="grid grid-cols-2 gap-3 mb-8">
             <a
-              href="#"
+              href="#/unirseSalaPublica"
+              onClick={irSalaPublica}
               className="py-3 px-4 rounded-xl border border-slate-300 bg-bgPrimary hover:border-accent hover:text-accent text-center font-semibold text-[15px] transition"
             >
               Pública

@@ -5,6 +5,7 @@ import Inicio from "./components/index.jsx";
 import CrearSala from "./components/crear_sala.jsx";
 import SalaPagina from "./components/sala.jsx";
 import UnirseSalaPrivada from "./components/unirse_tipo.jsx";
+import UnirseSalaPublica from "./components/unirseSalaPublica.jsx";
 
 export default function App() {
   const [ruta, setRuta] = useState(window.location.hash);
@@ -33,6 +34,10 @@ export default function App() {
 
   if(ruta === "#/sala"){
     return <SalaPagina />;
+  }
+
+  if(ruta === "#/unirseSalaPublica"){
+    return <UnirseSalaPublica />;
   }
 
   return <Register />;

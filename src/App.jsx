@@ -30,5 +30,9 @@ export default function App() {
     return <UnirseSalaPrivada />;
   }
 
+  if(ruta === "#/sala"){
+    return <CrearSala />;
+  }
+
   return <Register />;
 }

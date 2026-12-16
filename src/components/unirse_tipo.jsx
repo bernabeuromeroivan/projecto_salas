@@ -50,7 +50,7 @@ export default function UnirseSalaPrivada() {
 
           <div className="grid grid-cols-2 gap-3 mb-8">
             <a
-              href="#/unirseSalaPublica"
+              href="#/unirseListaSalas"
               className="py-3 px-4 rounded-xl border border-slate-300 bg-bgPrimary hover:border-accent hover:text-accent text-center font-semibold text-[15px] transition"
             >
               Pública

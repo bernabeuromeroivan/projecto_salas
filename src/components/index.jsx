@@ -1,19 +1,38 @@
+import { useState } from "react";
+
 export default function Inicio() {
   const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
   const nombreArriba = usuarioActivo ? usuarioActivo.nombre : "Invitado";
 
-  const salas = JSON.parse(localStorage.getItem("salas")) || [];
+  const [salas, setSalas] = useState(
+    () => JSON.parse(localStorage.getItem("salas")) || []
+  );
+
+  if (salas.length === 0) {
+    localStorage.removeItem("salaActiva");
+  }
 
   function cerrarSesion() {
     localStorage.removeItem("usuarioActivo");
     window.location.hash = "#/login";
   }
 
-  function verificarSala(sala){
-    if(sala.privacidad === "privada"){
+  function verificarSala(sala) {
+    if (sala.privacidad === "privada") {
       window.location.hash = "#/unirse_tipo";
-    }else{
+    } else {
+      localStorage.setItem("salaActiva", JSON.stringify(sala));
       window.location.hash = "#/sala";
+    }
+  }
+
+  function quitarSalas(indexBorrar) {
+    const nuevasSalas = salas.filter((_, i) => i !== indexBorrar);
+    setSalas(nuevasSalas);
+    localStorage.setItem("salas", JSON.stringify(nuevasSalas));
+
+    if (nuevasSalas.length === 0) {
+      localStorage.removeItem("salaActiva");
     }
   }
 
@@ -38,7 +57,7 @@ export default function Inicio() {
             </span>
             <button
               onClick={cerrarSesion}
-              className="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm cursor-pointer"
             >
               Cerrar
             </button>
@@ -93,7 +112,7 @@ export default function Inicio() {
 
             {salas.length === 0 ? (
               <p className="text-sm text-textSecondary text-center py-8">
-                No hay salas públicas creadas todavía.
+                No hay salas creadas todavía.
               </p>
             ) : (
               <div className="divide-y divide-slate-100">
@@ -109,9 +128,15 @@ export default function Inicio() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => verificarSala(sala)}
-                        className="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition cursor-pointer"
+                        className="px-4 py-2 rounded-xl bg-accent text-white font-semibold text-sm cursor-pointer"
                       >
                         Unirse
+                      </button>
+                      <button
+                        onClick={() => quitarSalas(index)}
+                        className="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm cursor-pointer"
+                      >
+                        Salir
                       </button>
                     </div>
                   </div>

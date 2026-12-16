@@ -3,6 +3,7 @@ import Register from "./components/register.jsx";
 import Login from "./components/login.jsx";
 import Inicio from "./components/index.jsx";
 import CrearSala from "./components/crear_sala.jsx";
+import SalaPagina from "./components/sala.jsx";
 import UnirseSalaPrivada from "./components/unirse_tipo.jsx";
 
 export default function App() {
@@ -31,7 +32,7 @@ export default function App() {
   }
 
   if(ruta === "#/sala"){
-    return <CrearSala />;
+    return <SalaPagina />;
   }
 
   return <Register />;

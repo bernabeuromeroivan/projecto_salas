@@ -1,18 +1,39 @@
+import { useState } from "react";
+
 export default function Inicio() {
   const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
   const nombreArriba = usuarioActivo ? usuarioActivo.nombre : "Invitado";
+
+  const [salas, setSalas] = useState(
+    () => JSON.parse(localStorage.getItem("salas")) || []
+  );
+
+  if (salas.length === 0) {
+    localStorage.removeItem("salaActiva");
+  }
 
   function cerrarSesion() {
     localStorage.removeItem("usuarioActivo");
     window.location.hash = "#/login";
   }
 
-  function crearSala(){
-    window.location.hash = "#/crear_sala";
+  function verificarSala(sala) {
+    if (sala.privacidad === "privada") {
+      window.location.hash = "#/unirse_tipo";
+    } else {
+      localStorage.setItem("salaActiva", JSON.stringify(sala));
+      window.location.hash = "#/sala";
+    }
   }
 
-  function unirseSala(){
-    window.location.hash = "#/unirse_tipo";
+  function quitarSalas(indexBorrar) {
+    const nuevasSalas = salas.filter((_, i) => i !== indexBorrar);
+    setSalas(nuevasSalas);
+    localStorage.setItem("salas", JSON.stringify(nuevasSalas));
+
+    if (nuevasSalas.length === 0) {
+      localStorage.removeItem("salaActiva");
+    }
   }
 
   return (
@@ -36,7 +57,7 @@ export default function Inicio() {
             </span>
             <button
               onClick={cerrarSesion}
-              className="px-3.5 py-2 rounded-xl bg-danger/10 text-danger hover:bg-danger hover:text-white font-semibold text-sm transition cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm cursor-pointer"
             >
               Cerrar
             </button>
@@ -49,7 +70,6 @@ export default function Inicio() {
           <div className="lg:col-span-5 space-y-4">
             <a
               href="#/crear_sala"
-              onClick={crearSala}
               className="block w-full p-7 rounded-2xl bg-accent hover:bg-accentHover text-white shadow-sm transition group"
             >
               <h2 className="font-heading text-2xl font-bold mb-1">Crear una sala</h2>
@@ -60,7 +80,6 @@ export default function Inicio() {
 
             <a
               href="#/unirse_tipo"
-              onClick={unirseSala}
               className="block w-full p-7 rounded-2xl bg-textPrimary hover:bg-slate-800 text-white shadow-sm transition"
             >
               <h2 className="font-heading text-2xl font-bold mb-1">Unirse a una sala</h2>
@@ -87,41 +106,43 @@ export default function Inicio() {
             <div className="flex items-center justify-between mb-5">
               <h2 className="font-heading text-2xl font-bold">Lista de las salas</h2>
               <span className="text-xs font-semibold uppercase tracking-wider text-textSecondary bg-bgPrimary px-3 py-1 rounded-full">
-                2 activas
+                {salas.length} activas
               </span>
             </div>
 
-            <div className="divide-y divide-slate-100">
-              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="font-heading font-semibold text-lg">Nombre sala</p>
-                  <p className="text-xs text-textSecondary">Pública • 2/6 jugadores</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button className="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition cursor-pointer">
-                    Unirse
-                  </button>
-                  <button className="px-4 py-2 rounded-xl border border-slate-300 hover:bg-danger/10 hover:text-danger hover:border-danger/30 text-textSecondary font-semibold text-sm transition cursor-pointer">
-                    Salir
-                  </button>
-                </div>
+            {salas.length === 0 ? (
+              <p className="text-sm text-textSecondary text-center py-8">
+                No hay salas creadas todavía.
+              </p>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {salas.map((sala, index) => (
+                  <div
+                    key={index}
+                    className="py-4 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div>
+                      <p className="font-heading font-semibold text-lg">{sala.nombre}</p>
+                      <p className="text-xs text-textSecondary">{sala.privacidad}</p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => verificarSala(sala)}
+                        className="px-4 py-2 rounded-xl bg-accent text-white font-semibold text-sm cursor-pointer"
+                      >
+                        Unirse
+                      </button>
+                      <button
+                        onClick={() => quitarSalas(index)}
+                        className="px-4 py-2 rounded-xl bg-red-600 text-white font-semibold text-sm cursor-pointer"
+                      >
+                        Salir
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
-
-              <div className="py-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="font-heading font-semibold text-lg">Sala 1</p>
-                  <p className="text-xs text-textSecondary">Privada • 4/6 jugadores</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button className="px-4 py-2 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition cursor-pointer">
-                    Unirse
-                  </button>
-                  <button className="px-4 py-2 rounded-xl border border-slate-300 hover:bg-danger/10 hover:text-danger hover:border-danger/30 text-textSecondary font-semibold text-sm transition cursor-pointer">
-                    Salir
-                  </button>
-                </div>
-              </div>
-            </div>
+            )}
           </section>
         </div>
       </main>

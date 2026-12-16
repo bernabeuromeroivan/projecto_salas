@@ -13,7 +13,7 @@ export default function CrearSala() {
     const nuevaSala = {
       nombre: nombreSala.trim(),
       privacidad: privacidad,
-      codigo: privacidad,
+      codigo: codigoSala,
     };
     
     localStorage.setItem("salas", JSON.stringify([...salas, nuevaSala]));

@@ -7,6 +7,10 @@ export default function Inicio() {
     window.location.hash = "#/login";
   }
 
+  function crearSala(){
+    window.location.hash = "#/crear_sala";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full bg-white border-b border-slate-200">
@@ -40,7 +44,8 @@ export default function Inicio() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-5 space-y-4">
             <a
-              href="#"
+              href="#/crear_sala"
+              onClick={crearSala}
               className="block w-full p-7 rounded-2xl bg-accent hover:bg-accentHover text-white shadow-sm transition group"
             >
               <h2 className="font-heading text-2xl font-bold mb-1">Crear una sala</h2>

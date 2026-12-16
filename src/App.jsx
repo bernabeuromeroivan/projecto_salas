@@ -3,6 +3,7 @@ import Register from "./components/register.jsx";
 import Login from "./components/login.jsx";
 import Inicio from "./components/index.jsx";
 import CrearSala from "./components/crear_sala.jsx";
+import UnirseSalaPrivada from "./components/unirse_tipo.jsx";
 
 export default function App() {
   const [ruta, setRuta] = useState(window.location.hash);
@@ -23,6 +24,10 @@ export default function App() {
 
   if (ruta === "#/index") {
     return <Inicio />;
+  }
+
+  if(ruta === "#/unirse_tipo"){
+    return <UnirseSalaPrivada />;
   }
 
   return <Register />;

@@ -11,6 +11,10 @@ export default function Inicio() {
     window.location.hash = "#/crear_sala";
   }
 
+  function unirseSala(){
+    window.location.hash = "#/unirse_tipo";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full bg-white border-b border-slate-200">
@@ -55,7 +59,8 @@ export default function Inicio() {
             </a>
 
             <a
-              href="#"
+              href="#/unirse_tipo"
+              onClick={unirseSala}
               className="block w-full p-7 rounded-2xl bg-textPrimary hover:bg-slate-800 text-white shadow-sm transition"
             >
               <h2 className="font-heading text-2xl font-bold mb-1">Unirse a una sala</h2>

@@ -1,7 +1,25 @@
+import { useState } from "react";
+
 export default function SalaPagina() {
   const salaActiva = JSON.parse(localStorage.getItem("salaActiva"));
-  const nombreArribaSala = salaActiva ? salaActiva.nombre : "Sala sin nombre";
-  const tipoSala = salaActiva?.privacidad === "privada" ? "Privada" : "Pública";
+  const usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+
+  const nombreSala = salaActiva ? salaActiva.nombre : "Sala sin nombre";
+  const tipoSala = salaActiva.privacidad === "privada" ? "Privada" : "Pública";
+  const nombreUsuario = usuarioActivo ? usuarioActivo.nombre : "Invitado";
+
+  const [miembros, setMiembros] = useState([nombreUsuario]);
+  const [nuevoJugador, setNuevoJugador] = useState("");
+
+  function agregarJugador(e) {
+    e.preventDefault();
+    setMiembros([...miembros, nuevoJugador.trim()]);
+    setNuevoJugador("");
+  }
+
+  function echar(nombre) {
+    setMiembros(miembros.filter((m) => m !== nombre));
+  }
 
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
@@ -16,7 +34,7 @@ export default function SalaPagina() {
           </span>
         </div>
 
-        <h1 className="font-heading text-2xl md:text-3xl font-bold">{nombreArribaSala}</h1>
+        <h1 className="font-heading text-2xl md:text-3xl font-bold">{nombreSala}</h1>
 
         <a
           href="#/index"
@@ -31,81 +49,56 @@ export default function SalaPagina() {
           <section className="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-heading text-xl font-bold">Miembros</h2>
-              <span className="text-xs text-textSecondary font-medium">3 jugadores</span>
+              <span className="text-xs text-textSecondary font-medium">
+                {miembros.length} jugadores
+              </span>
             </div>
 
+            <form onSubmit={agregarJugador} className="flex gap-2 mb-4">
+              <input
+                type="text"
+                value={nuevoJugador}
+                onChange={(e) => setNuevoJugador(e.target.value)}
+                placeholder="Nombre del jugador..."
+                className="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-bgPrimary text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent"
+              />
+              <button
+                type="submit"
+                className="px-4 py-2 rounded-xl bg-accent text-white font-semibold text-sm cursor-pointer"
+              >
+                Añadir
+              </button>
+            </form>
+
             <ul className="space-y-3">
-              <li className="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70">
-                <div className="flex items-center gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-success"></span>
-                  <span className="font-medium">Paco</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    title="Agregar amigo"
-                    className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-accent hover:text-accent font-bold text-sm transition cursor-pointer"
-                  >
-                    +
-                  </button>
-                  <button
-                    title="Bloquear usuario"
-                    className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-danger hover:text-danger text-xs transition cursor-pointer"
-                  >
-                    ⊘
-                  </button>
-                  <button className="px-2.5 py-1.5 rounded-lg bg-danger/10 text-danger hover:bg-danger hover:text-white text-xs font-semibold transition cursor-pointer">
-                    Echar
-                  </button>
-                </div>
-              </li>
+              {miembros.map((nombre, index) => (
+                <li
+                  key={index}
+                  className="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                    <span className="font-medium">{nombre}</span>
+                  </div>
 
-              <li className="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70">
-                <div className="flex items-center gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-success"></span>
-                  <span className="font-medium">Robert</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    title="Agregar amigo"
-                    className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-accent hover:text-accent font-bold text-sm transition cursor-pointer"
-                  >
-                    +
-                  </button>
-                  <button
-                    title="Bloquear usuario"
-                    className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-danger hover:text-danger text-xs transition cursor-pointer"
-                  >
-                    ⊘
-                  </button>
-                  <button className="px-2.5 py-1.5 rounded-lg bg-danger/10 text-danger hover:bg-danger hover:text-white text-xs font-semibold transition cursor-pointer">
-                    Echar
-                  </button>
-                </div>
-              </li>
-
-              <li className="flex items-center justify-between p-3.5 rounded-xl bg-bgPrimary border border-slate-200/70">
-                <div className="flex items-center gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full bg-success"></span>
-                  <span className="font-medium">Xavi</span>
-                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-textPrimary text-white">
-                    Admin
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    title="Agregar amigo"
-                    className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-accent hover:text-accent font-bold text-sm transition cursor-pointer"
-                  >
-                    +
-                  </button>
-                  <button
-                    title="Bloquear usuario"
-                    className="w-8 h-8 rounded-lg bg-white border border-slate-200 hover:border-danger hover:text-danger text-xs transition cursor-pointer"
-                  >
-                    ⊘
-                  </button>
-                </div>
-              </li>
+                  {nombre !== nombreUsuario && (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => alert(nombre + " añadido a amigos")}
+                        className="w-8 h-8 rounded-lg bg-white border border-slate-200 font-bold text-sm cursor-pointer"
+                      >
+                        +
+                      </button>
+                      <button
+                        onClick={() => echar(nombre)}
+                        className="px-2.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Echar
+                      </button>
+                    </div>
+                  )}
+                </li>
+              ))}
             </ul>
           </section>
 
@@ -119,10 +112,7 @@ export default function SalaPagina() {
                 <strong className="text-textPrimary">+</strong> : Agregar jugador a tu lista.
               </li>
               <li>
-                <strong className="text-textPrimary">⊘</strong> : Bloquear acceso a la sala.
-              </li>
-              <li>
-                <strong className="text-danger">Echar</strong> : Expulsar de la partida actual.
+                <strong className="text-red-600">Echar</strong> : Expulsar de la partida actual.
               </li>
             </ul>
           </aside>

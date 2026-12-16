@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import Register from "./components/Register";
-import Login from "./components/Login";
+import Register from "./components/register.jsx";
+import Login from "./components/login.jsx";
+import Inicio from "./components/index.jsx";
 
 export default function App() {
   const [ruta, setRuta] = useState(window.location.hash || "#/register");
@@ -13,6 +14,10 @@ export default function App() {
 
   if (ruta === "#/login") {
     return <Login />;
+  }
+
+  if (ruta === "#/index") {
+    return <Inicio />;
   }
 
   return <Register />;

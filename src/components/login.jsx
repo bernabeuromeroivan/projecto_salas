@@ -1,4 +1,33 @@
-export default function Login() {
+import { useState } from "react";
+
+export default function Login({ onLogin }) {
+  const [nombre, setNombre] = useState("");
+  const [passwd, setPasswd] = useState("");
+
+  function iniciarSesion(event) {
+    event.preventDefault();
+
+    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    const nombreLimpio = nombre.trim();
+
+    const usuarioEncontrado = usuarios.find(
+      (u) => u.nombre === nombreLimpio && u.passwd === passwd
+    );
+
+    if (!usuarioEncontrado) {
+      alert("Usuario o contraseña incorrectos");
+      return;
+    }
+
+    localStorage.setItem("usuarioActivo", JSON.stringify(usuarioEncontrado));
+
+    if (onLogin) {
+      onLogin(usuarioEncontrado);
+    }
+
+    window.location.hash = "#/index";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
@@ -15,20 +44,28 @@ export default function Login() {
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-center mb-2">Login</h1>
           <p className="text-textSecondary text-sm text-center mb-8">Introduce tus credenciales para entrar</p>
 
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={iniciarSesion}>
             <div>
-              <label className="block text-sm font-medium text-textPrimary mb-1.5">Usuario:</label>
+              <label htmlFor="nombre" className="block text-sm font-medium text-textPrimary mb-1.5">Usuario:</label>
               <input
+                id="nombre"
                 type="text"
-                placeholder="Tu nombre de usuario"
+                required
+                value={nombre}
+                onChange={(e) => setNombre(e.target.value)}
+                placeholder="Ej. xavi_gamer"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-bgPrimary focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-textPrimary mb-1.5">Contraseña:</label>
+              <label htmlFor="passwd" className="block text-sm font-medium text-textPrimary mb-1.5">Contraseña:</label>
               <input
+                id="passwd"
                 type="password"
+                required
+                value={passwd}
+                onChange={(e) => setPasswd(e.target.value)}
                 placeholder="••••••••"
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-bgPrimary focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
               />

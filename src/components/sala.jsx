@@ -1,4 +1,8 @@
 export default function SalaPagina() {
+  const salaActiva = JSON.parse(localStorage.getItem("salaActiva"));
+  const nombreArribaSala = salaActiva ? salaActiva.nombre : "Sala sin nombre";
+  const tipoSala = salaActiva?.privacidad === "privada" ? "Privada" : "Pública";
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4">
@@ -8,14 +12,14 @@ export default function SalaPagina() {
           </div>
           <span className="font-heading font-bold text-xl">Logo</span>
           <span className="ml-2 px-3 py-1 rounded-full text-xs font-semibold bg-accent/10 text-accent">
-            Tipo: Privada
+            Tipo: {tipoSala}
           </span>
         </div>
 
-        <h1 className="font-heading text-2xl md:text-3xl font-bold">Salas</h1>
+        <h1 className="font-heading text-2xl md:text-3xl font-bold">{nombreArribaSala}</h1>
 
         <a
-          href="#"
+          href="#/index"
           className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-[15px] transition"
         >
           Volver

@@ -15,8 +15,9 @@ export default function CrearSala() {
       privacidad: privacidad,
       codigo: privacidad,
     };
-
+    
     localStorage.setItem("salas", JSON.stringify([...salas, nuevaSala]));
+    localStorage.setItem("salaActiva", JSON.stringify(nuevaSala));
     window.location.hash = "#/sala";
   }
 

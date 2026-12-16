@@ -28,6 +28,10 @@ export default function Login({ onLogin }) {
     window.location.hash = "#/index";
   }
 
+  function irRegistro(){
+    window.location.hash = "#/register";
+  }
+
   return (
     <div className="bg-bgPrimary text-textPrimary font-body min-h-screen flex flex-col">
       <header className="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
@@ -70,6 +74,14 @@ export default function Login({ onLogin }) {
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-bgPrimary focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition"
               />
             </div>
+
+            <a
+              href="#/register"
+              onClick={irRegistro}
+              className="block w-full text-center mt-3 py-3 px-5 rounded-xl border border-slate-300 text-textPrimary hover:bg-bgPrimary font-semibold text-[15px] transition"
+            >
+              Crear una cuenta
+            </a>
 
             <button
               type="submit"

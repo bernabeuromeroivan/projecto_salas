@@ -67,34 +67,34 @@ export default function CrearSala() {
                 Privacidad de la sala:
               </span>
               <div className="grid grid-cols-2 gap-3">
-                <label className="cursor-pointer">
-                  <input
-                    type="radio"
-                    name="privacidad"
-                    value="publica"
-                    checked={privacidad === "publica"}
-                    onChange={(e) => setPrivacidad(e.target.value)}
-                    className="peer sr-only"
-                  />
-                  <div className="text-center py-3 px-4 rounded-xl border border-slate-300 bg-bgPrimary font-semibold text-[15px] peer-checked:bg-textPrimary peer-checked:text-white peer-checked:border-textPrimary transition">
-                    Pública
-                  </div>
-                </label>
+              <label className="cursor-pointer">
+                <input
+                  type="radio"
+                  name="privacidad"
+                  value="publica"
+                  checked={privacidad === "publica"}
+                  onChange={(e) => setPrivacidad(e.target.value)}
+                  className="peer sr-only"
+                />
+                <div className="text-center py-3 px-4 rounded-xl border border-slate-300 bg-bgPrimary font-semibold text-[15px] peer-checked:bg-textPrimary peer-checked:text-white peer-checked:border-textPrimary transition">
+                  Pública
+                </div>
+              </label>
 
-                <label className="cursor-pointer">
-                  <input
-                    type="radio"
-                    name="privacidad"
-                    value="privada"
-                    checked={privacidad === "privada"}
-                    onChange={(e) => setPrivacidad(e.target.value)}
-                    className="peer sr-only"
-                  />
-                  <div className="text-center py-3 px-4 rounded-xl border border-slate-300 bg-bgPrimary font-semibold text-[15px] peer-checked:bg-textPrimary peer-checked:text-white peer-checked:border-textPrimary transition">
-                    Privada
-                  </div>
-                </label>
-              </div>
+              <label className="cursor-pointer">
+                <input
+                  type="radio"
+                  name="privacidad"
+                  value="privada"
+                  checked={privacidad === "privada"}
+                  onChange={(e) => setPrivacidad(e.target.value)}
+                  className="peer sr-only"
+                />
+                <div className="text-center py-3 px-4 rounded-xl border border-slate-300 bg-bgPrimary font-semibold text-[15px] peer-checked:bg-textPrimary peer-checked:text-white peer-checked:border-textPrimary transition">
+                  Privada
+                </div>
+              </label>
+            </div>
             </div>
 
             {privacidad === "privada" && (
